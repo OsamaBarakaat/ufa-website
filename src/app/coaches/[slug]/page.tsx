@@ -18,11 +18,36 @@ export async function generateMetadata({ params }: CoachPageProps): Promise<Meta
   const { slug } = await params;
   const coach = TEAM_SLIDES.find((c) => c.id === slug);
   if (!coach) {
-    return { title: "Coach Not Found | UFA Academy" };
+    return { title: "Coach Not Found" };
   }
+
+  const title = `${coach.name} (${coach.nameAr})`;
+  const description = `${coach.discipline} — ${coach.bio}`;
+
   return {
-    title: `${coach.name} | UFA Academy Egypt`,
-    description: coach.bio,
+    title,
+    description,
+    alternates: {
+      canonical: `/coaches/${coach.id}`,
+    },
+    openGraph: {
+      title: `${coach.name} | UFA Academy Egypt`,
+      description,
+      type: "profile",
+      url: `/coaches/${coach.id}`,
+      images: [
+        {
+          url: coach.image,
+          alt: coach.name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${coach.name} | UFA Academy Egypt`,
+      description: coach.bio,
+      images: [coach.image],
+    },
   };
 }
 
@@ -36,5 +61,26 @@ export default async function CoachDetailPage({ params }: CoachPageProps) {
 
   const otherCoaches = TEAM_SLIDES.filter((c) => c.id !== coach.id);
 
-  return <CoachDetailClient coach={coach} otherCoaches={otherCoaches} />;
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: coach.name,
+    alternateName: coach.nameAr,
+    jobTitle: coach.discipline,
+    description: coach.bio,
+    worksFor: {
+      "@type": "Organization",
+      name: "UFA Academy Egypt",
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <CoachDetailClient coach={coach} otherCoaches={otherCoaches} />
+    </>
+  );
 }
