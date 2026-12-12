@@ -21,14 +21,14 @@ export function JourneyAndFaq() {
       {/* QUESTIONS (Asymmetric 2-Column FAQ) */}
       <section
         id="faq"
-        className="py-16 md:py-24 bg-[#121215] text-[#F5F5F4] border-b border-white/15"
+        className="py-16 md:py-24 bg-[#121215] text-white border-b border-white/15"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="lg:col-span-4 space-y-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#DC2626]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F97316]">
               {lang === "ar" ? "إجابات سريعة" : "BEFORE YOU STEP ON THE MAT"}
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#F5F5F4]">
+            <h2 className="font-serif text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
               {lang === "ar" ? "الأسئلة الشائعة" : "Questions"}
             </h2>
             <p className="text-sm text-[#A1A1AA] leading-relaxed">
@@ -39,7 +39,7 @@ export function JourneyAndFaq() {
             <BookingDialog
               triggerLabel={lang === "ar" ? "انضم الآن" : "Join Now"}
               triggerVariant="outline"
-              triggerClassName="border-white/40 text-[#F5F5F4] hover:bg-[#DC2626] hover:border-[#DC2626] hover:text-white"
+              triggerClassName="border-white/40 text-white hover:bg-[#F97316] hover:border-[#F97316] hover:text-[#09090B]"
             />
           </div>
 
@@ -51,7 +51,7 @@ export function JourneyAndFaq() {
                   value={`faq-${idx}`}
                   className="border-b border-white/15"
                 >
-                  <AccordionTrigger className="py-5 text-start font-serif text-sm sm:text-base font-bold uppercase tracking-wide text-[#F5F5F4] hover:text-[#DC2626] hover:no-underline">
+                  <AccordionTrigger className="py-5 text-start font-serif text-sm sm:text-base font-bold uppercase tracking-wide text-white hover:text-[#F97316] hover:no-underline">
                     {lang === "ar" ? faq.questionAr : faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-sm text-[#A1A1AA] leading-relaxed pb-5">
@@ -64,15 +64,15 @@ export function JourneyAndFaq() {
         </div>
       </section>
 
-      {/* FIND UFA ACADEMY (Concrete 2x2 Info Grid) */}
+      {/* FIND UFA ACADEMY */}
       <section
         id="location"
-        className="py-16 md:py-20 bg-[#EAEAE6] text-[#09090B]"
+        className="py-16 md:py-20 bg-[#F4F4F5] text-[#09090B]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-black/15 pb-6">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#DC2626]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#EA580C]">
                 {lang === "ar" ? "تفضل بزيارتنا" : "STEP INTO THE ACADEMY"}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-[#09090B] mt-1">
@@ -81,13 +81,13 @@ export function JourneyAndFaq() {
             </div>
             <BookingDialog
               triggerLabel={lang === "ar" ? "احجز زيارتك" : "Schedule Your Visit"}
-              triggerClassName="bg-[#09090B] hover:bg-[#DC2626] text-white"
+              triggerClassName="bg-[#09090B] hover:bg-[#F97316] hover:text-[#09090B] text-white"
             />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 border border-black/15 bg-white space-y-2">
-              <MapPin className="h-5 w-5 text-[#DC2626]" />
+              <MapPin className="h-5 w-5 text-[#F97316]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
                 {lang === "ar" ? "العنوان" : "LOCATION"}
               </p>
@@ -97,20 +97,21 @@ export function JourneyAndFaq() {
             </div>
 
             <div className="p-6 border border-black/15 bg-white space-y-2">
-              <Phone className="h-5 w-5 text-[#DC2626]" />
+              <Phone className="h-5 w-5 text-[#F97316]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
                 {lang === "ar" ? "رقم الهاتف / واتساب" : "MOBILE"}
               </p>
               <a
                 href={`tel:${ACADEMY_INFO.mobile}`}
-                className="font-serif text-base font-bold text-[#09090B] hover:text-[#DC2626] underline underline-offset-4 block"
+                dir="ltr"
+                className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
               >
                 {ACADEMY_INFO.mobile}
               </a>
             </div>
 
             <div className="p-6 border border-black/15 bg-white space-y-2">
-              <InstagramIcon className="h-5 w-5 text-[#DC2626]" />
+              <InstagramIcon className="h-5 w-5 text-[#F97316]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
                 {lang === "ar" ? "إنستجرام الرسمي" : "OFFICIAL INSTAGRAM"}
               </p>
@@ -118,14 +119,15 @@ export function JourneyAndFaq() {
                 href={ACADEMY_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-serif text-base font-bold text-[#09090B] hover:text-[#DC2626] underline underline-offset-4 block"
+                dir="ltr"
+                className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
               >
                 {ACADEMY_INFO.instagramHandle}
               </a>
             </div>
 
             <div className="p-6 border border-black/15 bg-white space-y-2">
-              <Clock className="h-5 w-5 text-[#DC2626]" />
+              <Clock className="h-5 w-5 text-[#F97316]" />
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
                 {lang === "ar" ? "مواعيد العمل" : "OPENING HOURS"}
               </p>

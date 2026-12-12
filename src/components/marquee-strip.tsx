@@ -1,11 +1,15 @@
+"use client";
+
 import React from "react";
+import { useLanguage } from "@/components/language-provider";
 
 interface MarqueeStripProps {
   items?: string[];
-  variant?: "crimson" | "dark";
+  itemsAr?: string[];
+  variant?: "orange" | "dark";
 }
 
-const DEFAULT_ITEMS = [
+const DEFAULT_ITEMS_EN = [
   "UNLEASH YOUR WARRIOR",
   "KIDS MARTIAL ARTS",
   "MMA",
@@ -16,26 +20,41 @@ const DEFAULT_ITEMS = [
   "6 OF OCTOBER CITY CLUB - GATE 7",
 ];
 
+const DEFAULT_ITEMS_AR = [
+  "أطلق العنان للمقاتل بداخلك",
+  "فنون قتالية للأطفال",
+  "فنون القتال المختلطة MMA",
+  "كيك بوكسينج",
+  "ملاكمة",
+  "جوجيتسو",
+  "حصص خاصة للسيدات",
+  "نادي مدينة 6 أكتوبر - بوابة 7",
+];
+
 export function MarqueeStrip({
-  items = DEFAULT_ITEMS,
-  variant = "crimson",
+  items = DEFAULT_ITEMS_EN,
+  itemsAr = DEFAULT_ITEMS_AR,
+  variant = "orange",
 }: MarqueeStripProps) {
+  const { lang } = useLanguage();
+  const list = lang === "ar" ? itemsAr : items;
+
   const bg =
-    variant === "crimson"
-      ? "bg-[#DC2626] text-white border-y border-white/15"
-      : "bg-[#09090B] text-[#E4E4E7] border-y border-white/15";
+    variant === "orange"
+      ? "bg-[#F97316] text-[#09090B] border-y border-black/15"
+      : "bg-[#09090B] text-white border-y border-white/15";
 
   const content = (
     <div className="flex items-center gap-8 px-4">
-      {items.map((item, idx) => (
+      {list.map((item, idx) => (
         <React.Fragment key={idx}>
-          <span className="text-[11px] font-bold uppercase tracking-[0.26em] whitespace-nowrap">
+          <span className="text-[11px] font-bold uppercase tracking-[0.22em] whitespace-nowrap">
             {item}
           </span>
           <span
             aria-hidden="true"
             className={`text-[10px] ${
-              variant === "crimson" ? "text-[#0A0A0A]" : "text-[#C81E1E]"
+              variant === "orange" ? "text-[#09090B]" : "text-[#F97316]"
             }`}
           >
             ◆

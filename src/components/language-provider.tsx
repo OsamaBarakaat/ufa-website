@@ -31,8 +31,12 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): Lang {
-  const saved = window.localStorage.getItem(STORAGE_KEY);
-  return saved === "ar" ? "ar" : "en";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "ar" ? "ar" : "en";
+  } catch {
+    return "en";
+  }
 }
 
 function getServerSnapshot(): Lang {
@@ -48,7 +52,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [lang]);
 
   const setLang = (next: Lang) => {
-    window.localStorage.setItem(STORAGE_KEY, next);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
     document.documentElement.lang = next;
     document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     window.dispatchEvent(new Event(LANG_EVENT));

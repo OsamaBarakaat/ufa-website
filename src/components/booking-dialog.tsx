@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { PROGRAMS } from "@/data/academy";
+import { useLanguage } from "@/components/language-provider";
 
 interface BookingDialogProps {
   triggerLabel?: string;
@@ -25,12 +26,13 @@ interface BookingDialogProps {
 }
 
 export function BookingDialog({
-  triggerLabel = "Book a Free Trial",
+  triggerLabel,
   triggerVariant = "default",
   triggerClassName = "",
-  defaultProgram = "Kids Martial Arts",
+  defaultProgram = "Kids",
   mode = "trial",
 }: BookingDialogProps) {
+  const { lang } = useLanguage();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
@@ -39,6 +41,9 @@ export function BookingDialog({
     mode === "private" ? "1-on-1 Private Session with Coach Agamy" : defaultProgram
   );
   const [notes, setNotes] = useState("");
+
+  const label =
+    triggerLabel ?? (lang === "ar" ? "احجز حصة مجانية" : "Book a Free Trial");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,45 +73,73 @@ export function BookingDialog({
           />
         }
       >
-        {triggerLabel}
-        <ArrowRight className="ml-2 h-3.5 w-3.5" />
+        {label}
+        <ArrowRight className="ms-2 h-3.5 w-3.5 rtl:rotate-180" />
       </DialogTrigger>
-      <DialogContent className="rounded-none bg-[#111111] border border-[#F5F1EA]/20 text-[#F5F1EA] sm:max-w-[480px]">
+      <DialogContent className="rounded-none bg-[#09090B] border border-white/20 text-white sm:max-w-[480px]">
         {submitted ? (
           <div className="py-8 text-center space-y-4">
-            <div className="mx-auto w-12 h-12 flex items-center justify-center border border-[#C9A24B] bg-[#C9A24B]/10">
-              <CheckCircle2 className="h-6 w-6 text-[#C9A24B]" />
+            <div className="mx-auto w-12 h-12 flex items-center justify-center border border-[#F97316] bg-[#F97316]/10">
+              <CheckCircle2 className="h-6 w-6 text-[#F97316]" />
             </div>
             <DialogTitle className="font-serif text-2xl uppercase tracking-wide">
-              Request Received
+              {lang === "ar" ? "تم استلام طلبك" : "Request Received"}
             </DialogTitle>
-            <DialogDescription className="text-[#A39E96] text-sm leading-relaxed max-w-sm mx-auto">
-              Thank you, <span className="text-[#F5F1EA] font-medium">{name}</span>. Our
-              UFA Academy team will contact you on{" "}
-              <span className="text-[#F5F1EA] font-medium">{phone}</span> to confirm your{" "}
-              <span className="text-[#C9A24B]">{program}</span> slot.
+            <DialogDescription className="text-[#A1A1AA] text-sm leading-relaxed max-w-sm mx-auto">
+              {lang === "ar" ? (
+                <>
+                  شكراً لك، <span className="text-white font-medium">{name}</span>. سيتواصل
+                  معك فريق أكاديمية UFA على الرقم{" "}
+                  <span className="text-white font-medium" dir="ltr">
+                    {phone}
+                  </span>{" "}
+                  لتأكيد موعدك في{" "}
+                  <span className="text-[#F97316] font-medium">{program}</span>.
+                </>
+              ) : (
+                <>
+                  Thank you, <span className="text-white font-medium">{name}</span>. Our UFA
+                  Academy team will contact you on{" "}
+                  <span className="text-white font-medium">{phone}</span> to confirm your{" "}
+                  <span className="text-[#F97316]">{program}</span> slot.
+                </>
+              )}
             </DialogDescription>
             <Button
               onClick={() => resetAndClose(false)}
-              className="rounded-none bg-[#C81E1E] hover:bg-[#991B1B] text-white uppercase tracking-[0.12em] text-xs px-8 py-4 h-auto mt-2"
+              className="rounded-none bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold uppercase tracking-[0.12em] text-xs px-8 py-4 h-auto mt-2 cursor-pointer"
             >
-              Done
+              {lang === "ar" ? "تم" : "Done"}
             </Button>
           </div>
         ) : (
           <>
-            <DialogHeader className="space-y-2 text-left">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#DC2626]">
-                {mode === "private" ? "1-ON-1 PRIVATE COACHING" : "UFA ACADEMY — GATE 7"}
-              </p>
-              <DialogTitle className="font-serif text-2xl md:text-3xl font-bold uppercase tracking-tight text-[#F5F1EA]">
+            <DialogHeader className="space-y-2 text-start">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F97316]">
                 {mode === "private"
-                  ? "Book 1-on-1 with Coach Agamy"
+                  ? lang === "ar"
+                    ? "تدريب خاص 1-ON-1"
+                    : "1-ON-1 PRIVATE COACHING"
+                  : lang === "ar"
+                  ? "أكاديمية UFA — بوابة 7"
+                  : "UFA ACADEMY — GATE 7"}
+              </p>
+              <DialogTitle className="font-serif text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
+                {mode === "private"
+                  ? lang === "ar"
+                    ? "احجز تدريب خاص مع كابتن عجمي"
+                    : "Book 1-on-1 with Coach Agamy"
+                  : lang === "ar"
+                  ? "احجز حصتك التجريبية المجانية"
                   : "Claim Your Free Trial"}
               </DialogTitle>
-              <DialogDescription className="text-[#A39E96] text-sm">
+              <DialogDescription className="text-[#A1A1AA] text-sm">
                 {mode === "private"
-                  ? "Tailored Kids Fighting, MMA, or elite personal training directly with Co-Founder Coach Agamy."
+                  ? lang === "ar"
+                    ? "تدريب مخصص لقتال الأطفال أو MMA أو اللياقة القتالية مباشرة مع كابتن عجمي."
+                    : "Tailored Kids Fighting, MMA, or elite personal training directly with Co-Founder Coach Agamy."
+                  : lang === "ar"
+                  ? "اترك بياناتك وسيتواصل معك فريق الأكاديمية لتحديد موعد الحصة التجريبية."
                   : "Leave your details and our coaching desk will schedule your complimentary trial session."}
               </DialogDescription>
             </DialogHeader>
@@ -115,57 +148,62 @@ export function BookingDialog({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="booking-name"
-                  className="text-[11px] uppercase tracking-[0.15em] text-[#D5BFA8]"
+                  className="text-[11px] uppercase tracking-[0.15em] text-[#E4E4E7]"
                 >
-                  Athlete / Parent Name *
+                  {lang === "ar"
+                    ? "اسم اللاعب / ولي الأمر *"
+                    : "Athlete / Parent Name *"}
                 </Label>
                 <Input
                   id="booking-name"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="e.g. Omar Hassan"
-                  className="rounded-none bg-[#0A0A0A] border-[#F5F1EA]/20 text-[#F5F1EA] placeholder:text-[#A39E96]/50 h-11"
+                  placeholder={lang === "ar" ? "مثال: عمر حسن" : "e.g. Omar Hassan"}
+                  className="rounded-none bg-[#121215] border-white/20 text-white placeholder:text-[#A1A1AA]/50 h-11"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <Label
                   htmlFor="booking-phone"
-                  className="text-[11px] uppercase tracking-[0.15em] text-[#D5BFA8]"
+                  className="text-[11px] uppercase tracking-[0.15em] text-[#E4E4E7]"
                 >
-                  WhatsApp / Phone Number *
+                  {lang === "ar" ? "رقم الموبايل / واتساب *" : "WhatsApp / Phone Number *"}
                 </Label>
                 <Input
                   id="booking-phone"
                   type="tel"
                   required
+                  dir="ltr"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+20 1XX XXX XXXX"
-                  className="rounded-none bg-[#0A0A0A] border-[#F5F1EA]/20 text-[#F5F1EA] placeholder:text-[#A39E96]/50 h-11"
+                  className="rounded-none bg-[#121215] border-white/20 text-white placeholder:text-[#A1A1AA]/50 h-11 text-start"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <Label
                   htmlFor="booking-program"
-                  className="text-[11px] uppercase tracking-[0.15em] text-[#D5BFA8]"
+                  className="text-[11px] uppercase tracking-[0.15em] text-[#E4E4E7]"
                 >
-                  Select Program
+                  {lang === "ar" ? "اختر البرنامج" : "Select Program"}
                 </Label>
                 <select
                   id="booking-program"
                   value={program}
                   onChange={(e) => setProgram(e.target.value)}
-                  className="w-full h-11 px-3 bg-[#0A0A0A] border border-[#F5F1EA]/20 text-sm text-[#F5F1EA] rounded-none focus:outline-none focus:border-[#C81E1E]"
+                  className="w-full h-11 px-3 bg-[#121215] border border-white/20 text-sm text-white rounded-none focus:outline-none focus:border-[#F97316]"
                 >
                   <option value="1-on-1 Private Session with Coach Agamy">
-                    1-on-1 Private Session (Coach Agamy)
+                    {lang === "ar"
+                      ? "جلسة خاصة 1-on-1 (كابتن عجمي)"
+                      : "1-on-1 Private Session (Coach Agamy)"}
                   </option>
                   {PROGRAMS.map((p) => (
-                    <option key={p.slug} value={p.name}>
-                      {p.priority === 1 ? `${p.name} (#1 Priority)` : p.name}
+                    <option key={p.slug} value={lang === "ar" ? p.nameAr : p.name}>
+                      {lang === "ar" ? p.nameAr : p.name}
                     </option>
                   ))}
                 </select>
@@ -174,24 +212,30 @@ export function BookingDialog({
               <div className="space-y-1.5">
                 <Label
                   htmlFor="booking-notes"
-                  className="text-[11px] uppercase tracking-[0.15em] text-[#D5BFA8]"
+                  className="text-[11px] uppercase tracking-[0.15em] text-[#E4E4E7]"
                 >
-                  Age / Experience / Goals (Optional)
+                  {lang === "ar"
+                    ? "العمر / الخبرة / الأهداف (اختياري)"
+                    : "Age / Experience / Goals (Optional)"}
                 </Label>
                 <Textarea
                   id="booking-notes"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Tell us the athlete's age, preferred days, or training goals..."
-                  className="rounded-none bg-[#0A0A0A] border-[#F5F1EA]/20 text-[#F5F1EA] placeholder:text-[#A39E96]/50 min-h-[84px]"
+                  placeholder={
+                    lang === "ar"
+                      ? "أخبرنا بالعمر أو أي خبرة سابقة..."
+                      : "Tell us age, current level, or preferred days..."
+                  }
+                  className="rounded-none bg-[#121215] border-white/20 text-white placeholder:text-[#A1A1AA]/50 min-h-[80px]"
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full rounded-none bg-[#C81E1E] hover:bg-[#991B1B] text-white uppercase tracking-[0.15em] font-semibold text-xs h-12"
+                className="w-full rounded-none bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold uppercase tracking-[0.14em] text-xs py-5 h-auto cursor-pointer"
               >
-                Confirm Request
+                {lang === "ar" ? "تأكيد الحجز" : "Confirm Booking Request"}
               </Button>
             </form>
           </>

@@ -23,20 +23,32 @@ export function InstagramIcon({ className = "h-4 w-4" }: { className?: string })
 
 interface UfaLogoProps {
   className?: string;
+  showWordmark?: boolean;
 }
 
-export function UfaLogo({ className = "" }: UfaLogoProps) {
+export function UfaLogo({ className = "", showWordmark = false }: UfaLogoProps) {
   return (
-    <div className={`inline-flex items-center select-none ${className}`}>
-      <div className="relative h-10 w-10 md:h-12 md:w-12 overflow-hidden bg-transparent shrink-0">
+    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
+      <div className="relative h-11 w-11 md:h-12 md:w-12 shrink-0">
         <Image
           src={ACADEMY_INFO.logoPath}
           alt="UFA Academy Logo"
           fill
           sizes="48px"
-          className="object-contain"
+          className="object-contain drop-shadow-[0_2px_10px_rgba(249,115,22,0.3)]"
+          priority
         />
       </div>
+      {showWordmark && (
+        <div className="hidden sm:flex flex-col leading-none">
+          <span className="font-display text-base md:text-lg font-bold tracking-[0.14em] text-white uppercase">
+            UFA
+          </span>
+          <span className="text-[9px] font-semibold tracking-[0.2em] text-[#F97316] uppercase">
+            FIGHT ACADEMY
+          </span>
+        </div>
+      )}
     </div>
   );
 }

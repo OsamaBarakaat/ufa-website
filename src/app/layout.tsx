@@ -50,6 +50,8 @@ export const metadata: Metadata = {
   },
 };
 
+const LANG_INIT_SCRIPT = `(function(){try{var l=localStorage.getItem('ufa-lang');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}else{document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,8 +60,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      dir="ltr"
+      suppressHydrationWarning
       className={`${playfair.variable} ${plusJakarta.variable} ${oswald.variable} ${geistMono.variable} ${zain.variable} dark`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
