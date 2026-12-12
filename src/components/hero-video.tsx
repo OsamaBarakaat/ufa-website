@@ -15,7 +15,7 @@ export function HeroVideo() {
   return (
     <section
       aria-label={lang === "ar" ? "فيديو مقدمة أكاديمية UFA" : "UFA Academy Intro Video"}
-      className="relative w-full h-[44vh] min-h-[340px] md:h-screen md:min-h-[660px] overflow-hidden bg-[#09090B]"
+      className="relative w-full h-[46vh] min-h-[360px] md:h-screen md:min-h-[660px] overflow-hidden bg-[#09090B]"
     >
       <div className="absolute inset-0 z-0">
         <video
@@ -29,7 +29,6 @@ export function HeroVideo() {
           <source src={ACADEMY_INFO.introVideoPath} type="video/mp4" />
         </video>
 
-        {/* Dark dramatic overlay */}
         <div className="absolute inset-0 bg-black/50" />
         <div className="absolute inset-0 ufa-photo-overlay" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent rtl:bg-gradient-to-l" />
@@ -64,10 +63,10 @@ export function HeroVideo() {
               : "Real combat sports training across Kids, MMA, Kickboxing, Boxing, Jiu-Jitsu, Wrestling, and Ladies—led by championship coaches."}
           </p>
 
-          <div className="flex flex-nowrap items-center gap-2.5 md:gap-4 pt-1 md:pt-2">
+          <div className="flex flex-nowrap items-center gap-3 md:gap-5 pt-1 md:pt-2">
             <BookingDialog
-              triggerLabel={lang === "ar" ? "احجز حصة مجانية" : "Book Free Trial"}
-              triggerClassName="bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold px-4 py-2.5 md:px-7 md:py-4 text-[10px] md:text-xs whitespace-nowrap"
+              triggerVariant="glove"
+              triggerLabel={lang === "ar" ? "احجز الآن" : "Book Now"}
             />
             <Link href="/#programs" className="shrink-0">
               <Button

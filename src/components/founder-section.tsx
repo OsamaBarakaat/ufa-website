@@ -23,7 +23,7 @@ export function FounderSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-5 space-y-3">
+          <div className="lg:col-span-5">
             <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#F97316]/50 bg-[#121215]">
               {showVideo ? (
                 <video
@@ -71,26 +71,6 @@ export function FounderSection() {
                 </>
               )}
             </div>
-
-            {/* Founder Personal Gallery Strip */}
-            <div className="grid grid-cols-4 gap-2">
-              {FOUNDER_AGAMY.gallery.map((photo, idx) => (
-                <button
-                  key={`${photo}-${idx}`}
-                  type="button"
-                  onClick={() => setShowVideo(false)}
-                  className="relative aspect-[4/3] overflow-hidden border border-white/15 hover:border-[#F97316] transition-colors cursor-pointer"
-                >
-                  <Image
-                    src={photo}
-                    alt=""
-                    fill
-                    sizes="120px"
-                    className="object-cover object-top"
-                  />
-                </button>
-              ))}
-            </div>
           </div>
 
           <div className="lg:col-span-7 space-y-6">
@@ -134,7 +114,7 @@ export function FounderSection() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-3">
+            <div className="flex flex-wrap items-center gap-4 pt-3">
               <BookingDialog
                 triggerLabel={
                   lang === "ar"
@@ -145,9 +125,8 @@ export function FounderSection() {
                 triggerClassName="bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold px-7 py-4"
               />
               <BookingDialog
-                triggerLabel={lang === "ar" ? "احجز تجربة مجانية" : "Book Free Trial"}
-                triggerVariant="outline"
-                triggerClassName="border-white/40 text-white hover:bg-white hover:text-[#09090B] px-6 py-4"
+                triggerVariant="glove"
+                triggerLabel={lang === "ar" ? "احجز الآن" : "Book Now"}
               />
             </div>
           </div>

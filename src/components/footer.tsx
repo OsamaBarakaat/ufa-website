@@ -13,9 +13,9 @@ export function Footer() {
   return (
     <footer className="bg-[#09090B] text-white border-t border-white/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
-        {/* Brand Column */}
+        {/* Brand Column — Logo only (no wordmark) */}
         <div className="md:col-span-5 space-y-5">
-          <UfaLogo showWordmark />
+          <UfaLogo />
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F97316]">
             {lang === "ar" ? ACADEMY_INFO.taglineAr : ACADEMY_INFO.tagline}
           </p>

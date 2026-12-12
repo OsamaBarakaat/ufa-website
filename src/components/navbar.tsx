@@ -27,15 +27,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const announcement =
-    lang === "ar"
-      ? `${ACADEMY_INFO.taglineAr} — نادي مدينة 6 أكتوبر بوابة 7`
-      : `${ACADEMY_INFO.tagline} — 6 OF OCTOBER CITY CLUB - GATE 7`;
-
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Announcement Bar */}
-      <div className="h-9 bg-[#09090B] border-b border-white/10 text-white flex items-center justify-between px-3 sm:px-6 text-[10px] font-semibold uppercase tracking-[0.18em]">
+      {/* Minimal Top Utility Bar: Language & Instagram only */}
+      <div className="h-8 bg-[#09090B] border-b border-white/10 text-white flex items-center justify-between px-4 sm:px-6 text-[10px] font-semibold uppercase tracking-[0.16em]">
         <button
           type="button"
           onClick={toggleLang}
@@ -44,34 +39,28 @@ export function Navbar() {
               ? "تغيير اللغة إلى الإنجليزية"
               : "Toggle language between English and Arabic"
           }
-          className="inline-flex items-center gap-1.5 hover:text-[#F97316] transition-colors cursor-pointer shrink-0 z-10 bg-[#09090B] pe-3"
+          className="inline-flex items-center gap-1.5 hover:text-[#F97316] transition-colors cursor-pointer"
         >
           <Globe className="h-3 w-3 text-[#F97316]" />
           <span>{lang === "en" ? "العربية" : "EN"}</span>
           <ChevronDown className="h-3 w-3" />
         </button>
 
-        <div className="flex-1 overflow-hidden mx-2">
-          <div className="animate-marquee flex items-center gap-10">
-            <span className="whitespace-nowrap">{announcement}</span>
-            <span className="whitespace-nowrap">{announcement}</span>
-            <span className="whitespace-nowrap">{announcement}</span>
-            <span className="whitespace-nowrap">{announcement}</span>
-          </div>
-        </div>
-
         <a
           href={ACADEMY_INFO.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="UFA Academy Instagram"
-          className="hover:text-[#F97316] transition-colors shrink-0 z-10 bg-[#09090B] ps-3"
+          className="inline-flex items-center gap-1.5 hover:text-[#F97316] transition-colors"
         >
           <InstagramIcon className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline" dir="ltr">
+            {ACADEMY_INFO.instagramHandle}
+          </span>
         </a>
       </div>
 
-      {/* Header: Logo on the Side (Start), Clean Nav Links, CTA + Menu at End */}
+      {/* Header: Logo only (no wordmark) at Start, Nav Links, Boxing Glove CTA + Menu */}
       <div
         className={`transition-all duration-300 ${
           scrolled
@@ -80,16 +69,14 @@ export function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          {/* Start: Side-aligned UFA PNG Logo */}
           <Link
             href="/"
             aria-label={lang === "ar" ? "أكاديمية UFA الرئيسية" : "UFA Academy Home"}
             className="shrink-0"
           >
-            <UfaLogo showWordmark />
+            <UfaLogo />
           </Link>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-7">
             <Link
               href="/#programs"
@@ -123,11 +110,11 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* End: CTA Button + Drawer Menu */}
           <div className="flex items-center gap-2.5 sm:gap-3">
             <BookingDialog
-              triggerLabel={lang === "ar" ? "احجز الآن" : "Book Trial"}
-              triggerClassName="bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold px-3.5 py-2 md:px-5 md:py-2.5 text-[10px] md:text-xs"
+              triggerVariant="glove"
+              gloveSize="sm"
+              triggerLabel={lang === "ar" ? "احجز الآن" : "Book Now"}
             />
 
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

@@ -16,11 +16,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { PROGRAMS } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { BoxingGloveButton } from "@/components/boxing-glove-button";
 
 interface BookingDialogProps {
   triggerLabel?: string;
-  triggerVariant?: "default" | "outline" | "secondary" | "ghost";
+  triggerVariant?: "glove" | "default" | "outline" | "secondary" | "ghost";
   triggerClassName?: string;
+  gloveSize?: "sm" | "md";
   defaultProgram?: string;
   mode?: "trial" | "private";
 }
@@ -29,6 +31,7 @@ export function BookingDialog({
   triggerLabel,
   triggerVariant = "default",
   triggerClassName = "",
+  gloveSize = "md",
   defaultProgram = "Kids",
   mode = "trial",
 }: BookingDialogProps) {
@@ -43,7 +46,7 @@ export function BookingDialog({
   const [notes, setNotes] = useState("");
 
   const label =
-    triggerLabel ?? (lang === "ar" ? "احجز حصة مجانية" : "Book a Free Trial");
+    triggerLabel ?? (lang === "ar" ? "احجز الآن" : "Book Now");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,17 +68,24 @@ export function BookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={resetAndClose}>
-      <DialogTrigger
-        render={
-          <Button
-            variant={triggerVariant}
-            className={`rounded-none uppercase tracking-[0.12em] font-semibold text-xs px-6 py-5 h-auto cursor-pointer ${triggerClassName}`}
-          />
-        }
-      >
-        {label}
-        <ArrowRight className="ms-2 h-3.5 w-3.5 rtl:rotate-180" />
-      </DialogTrigger>
+      {triggerVariant === "glove" ? (
+        <DialogTrigger
+          render={<BoxingGloveButton label={label} size={gloveSize} className={triggerClassName} />}
+        />
+      ) : (
+        <DialogTrigger
+          render={
+            <Button
+              variant={triggerVariant}
+              className={`rounded-none uppercase tracking-[0.12em] font-semibold text-xs px-6 py-5 h-auto cursor-pointer ${triggerClassName}`}
+            />
+          }
+        >
+          {label}
+          <ArrowRight className="ms-2 h-3.5 w-3.5 rtl:rotate-180" />
+        </DialogTrigger>
+      )}
+
       <DialogContent className="rounded-none bg-[#09090B] border border-white/20 text-white sm:max-w-[480px]">
         {submitted ? (
           <div className="py-8 text-center space-y-4">
@@ -115,15 +125,6 @@ export function BookingDialog({
         ) : (
           <>
             <DialogHeader className="space-y-2 text-start">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F97316]">
-                {mode === "private"
-                  ? lang === "ar"
-                    ? "تدريب خاص 1-ON-1"
-                    : "1-ON-1 PRIVATE COACHING"
-                  : lang === "ar"
-                  ? "أكاديمية UFA — بوابة 7"
-                  : "UFA ACADEMY — GATE 7"}
-              </p>
               <DialogTitle className="font-serif text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
                 {mode === "private"
                   ? lang === "ar"
