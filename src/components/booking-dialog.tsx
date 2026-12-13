@@ -77,7 +77,7 @@ export function BookingDialog({
           render={
             <Button
               variant={triggerVariant}
-              className={`rounded-none uppercase tracking-[0.12em] font-semibold text-xs px-6 py-5 h-auto cursor-pointer ${triggerClassName}`}
+              className={`rounded-none uppercase tracking-[0.12em] font-semibold text-xs px-5 py-4 sm:px-6 sm:py-5 h-auto max-w-full whitespace-normal text-center leading-snug cursor-pointer ${triggerClassName}`}
             />
           }
         >
@@ -175,10 +175,14 @@ export function BookingDialog({
                 <Input
                   id="booking-phone"
                   type="tel"
+                  inputMode="tel"
                   required
+                  pattern="[0-9+\s-]{7,20}"
                   dir="ltr"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) =>
+                    setPhone(e.target.value.replace(/[^0-9+\s-]/g, ""))
+                  }
                   placeholder="+20 1XX XXX XXXX"
                   className="rounded-none bg-[#121215] border-white/20 text-white placeholder:text-[#A1A1AA]/50 h-11 text-start"
                 />

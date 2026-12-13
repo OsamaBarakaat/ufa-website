@@ -86,21 +86,25 @@ export function JourneyAndFaq() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 border border-black/15 bg-white space-y-2">
-              <MapPin className="h-5 w-5 text-[#F97316]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
-                {lang === "ar" ? "العنوان" : "LOCATION"}
-              </p>
+            <div className="p-6 border border-black/15 bg-white space-y-2.5">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[#F97316] shrink-0" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
+                  {lang === "ar" ? "العنوان" : "LOCATION"}
+                </p>
+              </div>
               <p className="font-serif text-base font-bold text-[#09090B]">
                 {lang === "ar" ? ACADEMY_INFO.locationAr : ACADEMY_INFO.location}
               </p>
             </div>
 
-            <div className="p-6 border border-black/15 bg-white space-y-2">
-              <Phone className="h-5 w-5 text-[#F97316]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
-                {lang === "ar" ? "رقم الهاتف / واتساب" : "MOBILE"}
-              </p>
+            <div className="p-6 border border-black/15 bg-white space-y-2.5">
+              <div className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#F97316] shrink-0" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
+                  {lang === "ar" ? "رقم الهاتف / واتساب" : "MOBILE"}
+                </p>
+              </div>
               <a
                 href={`tel:${ACADEMY_INFO.mobile}`}
                 dir="ltr"
@@ -110,11 +114,13 @@ export function JourneyAndFaq() {
               </a>
             </div>
 
-            <div className="p-6 border border-black/15 bg-white space-y-2">
-              <InstagramIcon className="h-5 w-5 text-[#F97316]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
-                {lang === "ar" ? "إنستجرام الرسمي" : "OFFICIAL INSTAGRAM"}
-              </p>
+            <div className="p-6 border border-black/15 bg-white space-y-2.5">
+              <div className="flex items-center gap-2">
+                <InstagramIcon className="h-4 w-4 text-[#F97316] shrink-0" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
+                  {lang === "ar" ? "إنستجرام الرسمي" : "OFFICIAL INSTAGRAM"}
+                </p>
+              </div>
               <a
                 href={ACADEMY_INFO.instagramUrl}
                 target="_blank"
@@ -126,11 +132,13 @@ export function JourneyAndFaq() {
               </a>
             </div>
 
-            <div className="p-6 border border-black/15 bg-white space-y-2">
-              <Clock className="h-5 w-5 text-[#F97316]" />
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
-                {lang === "ar" ? "مواعيد العمل" : "OPENING HOURS"}
-              </p>
+            <div className="p-6 border border-black/15 bg-white space-y-2.5">
+              <div className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[#F97316] shrink-0" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#52525B]">
+                  {lang === "ar" ? "مواعيد العمل" : "OPENING HOURS"}
+                </p>
+              </div>
               <p className="text-sm font-semibold text-[#09090B]">
                 {lang === "ar" ? ACADEMY_INFO.hoursAr : ACADEMY_INFO.hours}
               </p>

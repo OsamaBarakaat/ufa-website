@@ -117,11 +117,7 @@ export function CoachDetailClient({ coach, otherCoaches }: CoachDetailClientProp
         {/* Coach Photo Gallery (Auto-scroll + Zoom-in on hover + Click to enlarge) */}
         <section className="py-14 md:py-20 bg-[#09090B] border-b border-white/15">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <MediaGallery
-              photos={galleryPhotos}
-              title="Coach Gallery"
-              titleAr="صور الكابتن"
-            />
+            <MediaGallery photos={galleryPhotos} />
           </div>
         </section>
 

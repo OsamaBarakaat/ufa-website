@@ -2,9 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Globe } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { UfaLogo, InstagramIcon } from "@/components/ufa-logo";
-import { BookingDialog } from "@/components/booking-dialog";
 import { useLanguage } from "@/components/language-provider";
 import { ACADEMY_INFO, PROGRAMS } from "@/data/academy";
 import {
@@ -39,9 +38,8 @@ export function Navbar() {
               ? "تغيير اللغة إلى الإنجليزية"
               : "Toggle language between English and Arabic"
           }
-          className="inline-flex items-center gap-1.5 hover:text-[#F97316] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 hover:text-[#F97316] transition-colors cursor-pointer"
         >
-          <Globe className="h-3 w-3 text-[#F97316]" />
           <span>{lang === "en" ? "العربية" : "EN"}</span>
           <ChevronDown className="h-3 w-3" />
         </button>
@@ -110,13 +108,7 @@ export function Navbar() {
             </Link>
           </nav>
 
-          <div className="flex items-center gap-2.5 sm:gap-3">
-            <BookingDialog
-              triggerVariant="glove"
-              gloveSize="sm"
-              triggerLabel={lang === "ar" ? "احجز الآن" : "Book Now"}
-            />
-
+          <div className="flex items-center">
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
               <SheetTrigger
                 render={

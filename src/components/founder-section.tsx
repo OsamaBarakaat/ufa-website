@@ -122,7 +122,7 @@ export function FounderSection() {
                     : "Book 1-on-1 Session with Coach Agamy"
                 }
                 mode="private"
-                triggerClassName="bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold px-7 py-4"
+                triggerClassName="bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold w-full sm:w-auto px-5 py-3.5 sm:px-7 sm:py-4 text-[11px] sm:text-xs"
               />
               <BookingDialog
                 triggerVariant="glove"
