@@ -6,11 +6,13 @@ import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { ACADEMY_INFO } from "@/data/academy";
 import { BookingDialog } from "@/components/booking-dialog";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 import { Button } from "@/components/ui/button";
 
 export function HeroVideo() {
   const [muted, setMuted] = useState(true);
   const { lang } = useLanguage();
+  const { heroMedia } = useSiteData();
 
   return (
     <section
@@ -19,14 +21,15 @@ export function HeroVideo() {
     >
       <div className="absolute inset-0 z-0">
         <video
+          key={heroMedia.heroVideoUrl}
           autoPlay
           muted={muted}
           loop
           playsInline
-          poster={ACADEMY_INFO.introVideoPoster}
+          poster={heroMedia.heroPosterUrl || ACADEMY_INFO.introVideoPoster}
           className="h-full w-full object-cover object-center ufa-photo-grade"
         >
-          <source src={ACADEMY_INFO.introVideoPath} type="video/mp4" />
+          <source src={heroMedia.heroVideoUrl || ACADEMY_INFO.introVideoPath} type="video/mp4" />
         </video>
 
         <div className="absolute inset-0 bg-black/50" />

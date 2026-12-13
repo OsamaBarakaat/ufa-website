@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { UfaLogo, InstagramIcon } from "@/components/ufa-logo";
 import { useLanguage } from "@/components/language-provider";
-import { ACADEMY_INFO, PROGRAMS } from "@/data/academy";
+import { useSiteData } from "@/components/site-data-provider";
 import {
   Sheet,
   SheetContent,
@@ -19,6 +19,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { lang, toggleLang } = useLanguage();
+  const { academyInfo, programs } = useSiteData();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 36);
@@ -45,7 +46,7 @@ export function Navbar() {
         </button>
 
         <a
-          href={ACADEMY_INFO.instagramUrl}
+          href={academyInfo.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="UFA Academy Instagram"
@@ -53,7 +54,7 @@ export function Navbar() {
         >
           <InstagramIcon className="h-3.5 w-3.5" />
           <span className="hidden sm:inline" dir="ltr">
-            {ACADEMY_INFO.instagramHandle}
+            {academyInfo.instagramHandle}
           </span>
         </a>
       </div>
@@ -157,7 +158,7 @@ export function Navbar() {
                     {lang === "ar" ? "البرامج التدريبية" : "Programs"}
                   </Link>
                   <div className="ps-3 border-s border-[#F97316] my-2 space-y-1.5">
-                    {PROGRAMS.map((p) => (
+                    {programs.map((p) => (
                       <Link
                         key={p.slug}
                         href={`/programs/${p.slug}`}

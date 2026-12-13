@@ -4,17 +4,18 @@ import React, { useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { TEAM_SLIDES } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 import { useAutoScroll } from "@/lib/use-auto-scroll";
 
 export function CoachesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const { lang } = useLanguage();
+  const { coaches } = useSiteData();
 
   const { scrollManual } = useAutoScroll(containerRef, paused, 52);
-  const loopedSlides = [...TEAM_SLIDES, ...TEAM_SLIDES];
+  const loopedSlides = [...coaches, ...coaches];
 
   return (
     <section

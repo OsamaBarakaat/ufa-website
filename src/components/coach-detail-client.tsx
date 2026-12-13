@@ -10,14 +10,26 @@ import { Footer } from "@/components/footer";
 import { BookingDialog } from "@/components/booking-dialog";
 import { MediaGallery } from "@/components/media-gallery";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 interface CoachDetailClientProps {
   coach: TeamSlide;
   otherCoaches: TeamSlide[];
 }
 
-export function CoachDetailClient({ coach, otherCoaches }: CoachDetailClientProps) {
+export function CoachDetailClient({
+  coach: initialCoach,
+  otherCoaches: initialOtherCoaches,
+}: CoachDetailClientProps) {
   const { lang } = useLanguage();
+  const { coaches } = useSiteData();
+
+  const coach =
+    coaches.find((c) => c.id === initialCoach.id) ?? initialCoach;
+  const otherCoaches =
+    coaches.length > 1
+      ? coaches.filter((c) => c.id !== coach.id)
+      : initialOtherCoaches;
 
   const name = lang === "ar" ? coach.nameAr : coach.name;
   const discipline = lang === "ar" ? coach.disciplineAr : coach.discipline;
@@ -38,6 +50,7 @@ export function CoachDetailClient({ coach, otherCoaches }: CoachDetailClientProp
         {/* Full-Width Auto-Playing Coach Intro Video */}
         <section className="relative w-full h-[46vh] min-h-[320px] md:h-[72vh] md:min-h-[500px] overflow-hidden bg-black border-b border-white/15">
           <video
+            key={coach.videoUrl}
             autoPlay
             muted
             loop

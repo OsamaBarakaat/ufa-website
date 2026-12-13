@@ -3,17 +3,18 @@
 import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { ACADEMY_FACILITIES } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 import { useAutoScroll } from "@/lib/use-auto-scroll";
 
 export function FacilitiesSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const { lang } = useLanguage();
+  const { facilities } = useSiteData();
 
   const { scrollManual } = useAutoScroll(containerRef, paused, 44);
-  const loopedFacilities = [...ACADEMY_FACILITIES, ...ACADEMY_FACILITIES];
+  const loopedFacilities = [...facilities, ...facilities];
 
   return (
     <section

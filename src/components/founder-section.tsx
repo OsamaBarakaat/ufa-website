@@ -3,18 +3,19 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Award, Play } from "lucide-react";
-import { FOUNDER_AGAMY } from "@/data/academy";
 import { BookingDialog } from "@/components/booking-dialog";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 export function FounderSection() {
   const { lang } = useLanguage();
+  const { founder } = useSiteData();
   const [showVideo, setShowVideo] = useState(false);
 
   const specialties =
-    lang === "ar" ? FOUNDER_AGAMY.specialtiesAr : FOUNDER_AGAMY.specialties;
+    lang === "ar" ? founder.specialtiesAr : founder.specialties;
   const credentials =
-    lang === "ar" ? FOUNDER_AGAMY.credentialsAr : FOUNDER_AGAMY.credentials;
+    lang === "ar" ? founder.credentialsAr : founder.credentials;
 
   return (
     <section
@@ -27,21 +28,22 @@ export function FounderSection() {
             <div className="relative aspect-[3/4] w-full overflow-hidden border border-[#F97316]/50 bg-[#121215]">
               {showVideo ? (
                 <video
+                  key={founder.videoUrl}
                   controls
                   autoPlay
                   muted
                   loop
                   playsInline
-                  poster={FOUNDER_AGAMY.image}
+                  poster={founder.image}
                   className="h-full w-full object-cover"
                 >
-                  <source src={FOUNDER_AGAMY.videoUrl} type="video/mp4" />
+                  <source src={founder.videoUrl} type="video/mp4" />
                 </video>
               ) : (
                 <>
                   <Image
-                    src={FOUNDER_AGAMY.image}
-                    alt={lang === "ar" ? FOUNDER_AGAMY.nameAr : FOUNDER_AGAMY.name}
+                    src={founder.image}
+                    alt={lang === "ar" ? founder.nameAr : founder.name}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover object-top ufa-photo-grade"
@@ -62,10 +64,10 @@ export function FounderSection() {
                   </button>
                   <div className="absolute bottom-5 inset-x-5">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F97316]">
-                      {lang === "ar" ? FOUNDER_AGAMY.roleAr : FOUNDER_AGAMY.role}
+                      {lang === "ar" ? founder.roleAr : founder.role}
                     </p>
                     <p className="font-serif text-2xl sm:text-3xl font-extrabold uppercase text-white mt-1">
-                      {lang === "ar" ? FOUNDER_AGAMY.nameAr : FOUNDER_AGAMY.name}
+                      {lang === "ar" ? founder.nameAr : founder.name}
                     </p>
                   </div>
                 </>
@@ -86,7 +88,7 @@ export function FounderSection() {
             </div>
 
             <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed max-w-2xl">
-              {lang === "ar" ? FOUNDER_AGAMY.bioAr : FOUNDER_AGAMY.bio}
+              {lang === "ar" ? founder.bioAr : founder.bio}
             </p>
 
             {/* Specialties */}

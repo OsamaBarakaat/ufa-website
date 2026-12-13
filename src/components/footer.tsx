@@ -4,11 +4,12 @@ import React from "react";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { UfaLogo, InstagramIcon } from "@/components/ufa-logo";
-import { ACADEMY_INFO, PROGRAMS } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 export function Footer() {
   const { lang } = useLanguage();
+  const { academyInfo, programs } = useSiteData();
 
   return (
     <footer className="bg-[#09090B] text-white border-t border-white/15">
@@ -17,29 +18,29 @@ export function Footer() {
         <div className="md:col-span-5 space-y-5">
           <UfaLogo />
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F97316]">
-            {lang === "ar" ? ACADEMY_INFO.taglineAr : ACADEMY_INFO.tagline}
+            {lang === "ar" ? academyInfo.taglineAr : academyInfo.tagline}
           </p>
           <p className="text-sm text-[#A1A1AA] max-w-sm leading-relaxed">
-            {lang === "ar" ? ACADEMY_INFO.locationAr : ACADEMY_INFO.location}
+            {lang === "ar" ? academyInfo.locationAr : academyInfo.location}
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <a
-              href={ACADEMY_INFO.instagramUrl}
+              href={academyInfo.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               dir="ltr"
               className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs uppercase tracking-[0.14em] text-white hover:border-[#F97316] hover:text-[#F97316] transition-colors"
             >
               <InstagramIcon className="h-4 w-4" />
-              {ACADEMY_INFO.instagramHandle}
+              {academyInfo.instagramHandle}
             </a>
             <a
-              href={`tel:${ACADEMY_INFO.mobile}`}
+              href={`tel:${academyInfo.mobile}`}
               dir="ltr"
               className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs uppercase tracking-[0.14em] text-white hover:border-[#F97316] hover:text-[#F97316] transition-colors"
             >
               <Phone className="h-3.5 w-3.5" />
-              {ACADEMY_INFO.mobile}
+              {academyInfo.mobile}
             </a>
           </div>
         </div>
@@ -50,7 +51,7 @@ export function Footer() {
             {lang === "ar" ? "البرامج التدريبية" : "TRAINING PROGRAMS"}
           </p>
           <ul className="grid grid-cols-2 gap-2.5">
-            {PROGRAMS.map((program) => (
+            {programs.map((program) => (
               <li key={program.slug}>
                 <Link
                   href={`/programs/${program.slug}`}

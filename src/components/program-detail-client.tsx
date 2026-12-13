@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer";
 import { BookingDialog } from "@/components/booking-dialog";
 import { MediaGallery } from "@/components/media-gallery";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 interface ProgramDetailClientProps {
   program: Program;
@@ -16,10 +17,18 @@ interface ProgramDetailClientProps {
 }
 
 export function ProgramDetailClient({
-  program,
-  otherPrograms,
+  program: initialProgram,
+  otherPrograms: initialOtherPrograms,
 }: ProgramDetailClientProps) {
   const { lang } = useLanguage();
+  const { programs } = useSiteData();
+
+  const program =
+    programs.find((p) => p.slug === initialProgram.slug) ?? initialProgram;
+  const otherPrograms =
+    programs.length > 1
+      ? programs.filter((p) => p.slug !== program.slug)
+      : initialOtherPrograms;
 
   const name = lang === "ar" ? program.nameAr : program.name;
   const eyebrow = lang === "ar" ? program.eyebrowAr : program.eyebrow;
@@ -34,6 +43,7 @@ export function ProgramDetailClient({
         {/* Full-Width Auto-Playing Program Video Banner */}
         <section className="relative w-full h-[46vh] min-h-[320px] md:h-[75vh] md:min-h-[520px] overflow-hidden bg-black border-b border-white/15">
           <video
+            key={program.videoUrl}
             autoPlay
             muted
             loop

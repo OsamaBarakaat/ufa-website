@@ -7,6 +7,7 @@ import {
   Zain,
 } from "next/font/google";
 import { LanguageProvider } from "@/components/language-provider";
+import { SiteDataProvider } from "@/components/site-data-provider";
 import { ACADEMY_INFO } from "@/data/academy";
 import "./globals.css";
 
@@ -161,7 +162,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SiteDataProvider>{children}</SiteDataProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

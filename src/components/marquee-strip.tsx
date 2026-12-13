@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 interface MarqueeStripProps {
   items?: string[];
@@ -32,12 +33,19 @@ const DEFAULT_ITEMS_AR = [
 ];
 
 export function MarqueeStrip({
-  items = DEFAULT_ITEMS_EN,
-  itemsAr = DEFAULT_ITEMS_AR,
+  items,
+  itemsAr,
   variant = "orange",
 }: MarqueeStripProps) {
   const { lang } = useLanguage();
-  const list = lang === "ar" ? itemsAr : items;
+  const { marqueeConfig } = useSiteData();
+
+  if (!marqueeConfig.enabled) return null;
+
+  const list =
+    lang === "ar"
+      ? itemsAr ?? marqueeConfig.itemsAr ?? DEFAULT_ITEMS_AR
+      : items ?? marqueeConfig.itemsEn ?? DEFAULT_ITEMS_EN;
 
   const bg =
     variant === "orange"

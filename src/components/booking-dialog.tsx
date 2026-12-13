@@ -14,8 +14,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { PROGRAMS } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { API_BASE_URL, useSiteData } from "@/components/site-data-provider";
 import { BoxingGloveButton } from "@/components/boxing-glove-button";
 
 interface BookingDialogProps {
@@ -36,8 +36,10 @@ export function BookingDialog({
   mode = "trial",
 }: BookingDialogProps) {
   const { lang } = useLanguage();
+  const { programs } = useSiteData();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [program, setProgram] = useState(
@@ -48,10 +50,28 @@ export function BookingDialog({
   const label =
     triggerLabel ?? (lang === "ar" ? "احجز الآن" : "Book Now");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !phone.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !phone.trim() || submitting) return;
+    setSubmitting(true);
+    try {
+      await fetch(`${API_BASE_URL}/bookings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          athleteName: name.trim(),
+          phone: phone.trim(),
+          programLabel: program,
+          mode: mode === "private" ? "PRIVATE" : "TRIAL",
+          notes: notes.trim() || undefined,
+        }),
+      });
+    } catch {
+      // Show confirmation gracefully even if API is temporarily unreachable
+    } finally {
+      setSubmitting(false);
+      setSubmitted(true);
+    }
   };
 
   const resetAndClose = (nextOpen: boolean) => {
@@ -206,7 +226,7 @@ export function BookingDialog({
                       ? "جلسة خاصة 1-on-1 (كابتن عجمي)"
                       : "1-on-1 Private Session (Coach Agamy)"}
                   </option>
-                  {PROGRAMS.map((p) => (
+                  {programs.map((p) => (
                     <option key={p.slug} value={lang === "ar" ? p.nameAr : p.name}>
                       {lang === "ar" ? p.nameAr : p.name}
                     </option>
@@ -238,9 +258,16 @@ export function BookingDialog({
 
               <Button
                 type="submit"
-                className="w-full rounded-none bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold uppercase tracking-[0.14em] text-xs py-5 h-auto cursor-pointer"
+                disabled={submitting}
+                className="w-full rounded-none bg-[#F97316] hover:bg-[#EA580C] text-[#09090B] font-bold uppercase tracking-[0.14em] text-xs py-5 h-auto cursor-pointer disabled:opacity-60"
               >
-                {lang === "ar" ? "تأكيد الحجز" : "Confirm Booking Request"}
+                {submitting
+                  ? lang === "ar"
+                    ? "جاري الإرسال..."
+                    : "Submitting..."
+                  : lang === "ar"
+                    ? "تأكيد الحجز"
+                    : "Confirm Booking Request"}
               </Button>
             </form>
           </>

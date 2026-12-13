@@ -3,11 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PROGRAMS } from "@/data/academy";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 
 export function ProgramsSection() {
   const { lang } = useLanguage();
+  const { programs } = useSiteData();
 
   return (
     <section
@@ -31,7 +32,7 @@ export function ProgramsSection() {
 
         {/* Clickable Program Cards Grid (no "Explore / عرض البرنامج" button) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {PROGRAMS.map((program) => (
+          {programs.map((program) => (
             <Link
               key={program.slug}
               href={`/programs/${program.slug}`}

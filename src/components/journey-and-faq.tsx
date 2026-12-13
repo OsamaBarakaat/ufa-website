@@ -3,9 +3,9 @@
 import React from "react";
 import { MapPin, Clock, Phone } from "lucide-react";
 import { InstagramIcon } from "@/components/ufa-logo";
-import { ACADEMY_INFO, FAQS } from "@/data/academy";
 import { BookingDialog } from "@/components/booking-dialog";
 import { useLanguage } from "@/components/language-provider";
+import { useSiteData } from "@/components/site-data-provider";
 import {
   Accordion,
   AccordionContent,
@@ -15,6 +15,7 @@ import {
 
 export function JourneyAndFaq() {
   const { lang } = useLanguage();
+  const { faqs, academyInfo } = useSiteData();
 
   return (
     <>
@@ -45,7 +46,7 @@ export function JourneyAndFaq() {
 
           <div className="lg:col-span-8">
             <Accordion className="w-full border-t border-white/15">
-              {FAQS.map((faq, idx) => (
+              {faqs.map((faq, idx) => (
                 <AccordionItem
                   key={idx}
                   value={`faq-${idx}`}
@@ -94,7 +95,7 @@ export function JourneyAndFaq() {
                 </p>
               </div>
               <p className="font-serif text-base font-bold text-[#09090B]">
-                {lang === "ar" ? ACADEMY_INFO.locationAr : ACADEMY_INFO.location}
+                {lang === "ar" ? academyInfo.locationAr : academyInfo.location}
               </p>
             </div>
 
@@ -106,11 +107,11 @@ export function JourneyAndFaq() {
                 </p>
               </div>
               <a
-                href={`tel:${ACADEMY_INFO.mobile}`}
+                href={`tel:${academyInfo.mobile}`}
                 dir="ltr"
                 className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
               >
-                {ACADEMY_INFO.mobile}
+                {academyInfo.mobile}
               </a>
             </div>
 
@@ -122,13 +123,13 @@ export function JourneyAndFaq() {
                 </p>
               </div>
               <a
-                href={ACADEMY_INFO.instagramUrl}
+                href={academyInfo.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 dir="ltr"
                 className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
               >
-                {ACADEMY_INFO.instagramHandle}
+                {academyInfo.instagramHandle}
               </a>
             </div>
 
@@ -140,8 +141,13 @@ export function JourneyAndFaq() {
                 </p>
               </div>
               <p className="text-sm font-semibold text-[#09090B]">
-                {lang === "ar" ? ACADEMY_INFO.hoursAr : ACADEMY_INFO.hours}
+                {lang === "ar" ? academyInfo.hoursAr : academyInfo.hours}
               </p>
+              {(academyInfo.holidaysAr || academyInfo.holidaysEn) && (
+                <p className="text-xs text-[#52525B]">
+                  {lang === "ar" ? academyInfo.holidaysAr : academyInfo.holidaysEn}
+                </p>
+              )}
             </div>
           </div>
         </div>
