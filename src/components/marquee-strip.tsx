@@ -5,6 +5,7 @@ import { useLanguage } from "@/components/language-provider";
 import { useSiteData } from "@/components/site-data-provider";
 
 interface MarqueeStripProps {
+  slot?: "top" | "bottom";
   items?: string[];
   itemsAr?: string[];
   variant?: "orange" | "dark";
@@ -33,6 +34,7 @@ const DEFAULT_ITEMS_AR = [
 ];
 
 export function MarqueeStrip({
+  slot = "top",
   items,
   itemsAr,
   variant = "orange",
@@ -40,12 +42,13 @@ export function MarqueeStrip({
   const { lang } = useLanguage();
   const { marqueeConfig } = useSiteData();
 
-  if (!marqueeConfig.enabled) return null;
+  const slotCfg = slot === "bottom" ? marqueeConfig.bottom : marqueeConfig.top;
+  if (!slotCfg.enabled) return null;
 
   const list =
     lang === "ar"
-      ? itemsAr ?? marqueeConfig.itemsAr ?? DEFAULT_ITEMS_AR
-      : items ?? marqueeConfig.itemsEn ?? DEFAULT_ITEMS_EN;
+      ? itemsAr ?? slotCfg.itemsAr ?? DEFAULT_ITEMS_AR
+      : items ?? slotCfg.itemsEn ?? DEFAULT_ITEMS_EN;
 
   const bg =
     variant === "orange"

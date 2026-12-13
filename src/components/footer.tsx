@@ -20,9 +20,14 @@ export function Footer() {
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F97316]">
             {lang === "ar" ? academyInfo.taglineAr : academyInfo.tagline}
           </p>
-          <p className="text-sm text-[#A1A1AA] max-w-sm leading-relaxed">
+          <a
+            href={academyInfo.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-[#A1A1AA] hover:text-[#F97316] underline underline-offset-4 max-w-sm leading-relaxed block w-fit transition-colors"
+          >
             {lang === "ar" ? academyInfo.locationAr : academyInfo.location}
-          </p>
+          </a>
           <div className="flex flex-wrap items-center gap-3">
             <a
               href={academyInfo.instagramUrl}
@@ -108,6 +113,22 @@ export function Footer() {
                 className="text-xs uppercase tracking-[0.14em] text-[#A1A1AA] hover:text-white"
               >
                 {lang === "ar" ? "الشريك المؤسس — كابتن عجمي" : "Co-Founder — Coach Agamy"}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/privacy"
+                className="text-xs uppercase tracking-[0.14em] text-[#A1A1AA] hover:text-[#F97316]"
+              >
+                {lang === "ar" ? "سياسة الخصوصية" : "Privacy Policy"}
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/terms"
+                className="text-xs uppercase tracking-[0.14em] text-[#A1A1AA] hover:text-[#F97316]"
+              >
+                {lang === "ar" ? "الشروط والأحكام" : "Terms & Conditions"}
               </Link>
             </li>
           </ul>

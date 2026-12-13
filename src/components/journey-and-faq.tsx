@@ -94,9 +94,14 @@ export function JourneyAndFaq() {
                   {lang === "ar" ? "العنوان" : "LOCATION"}
                 </p>
               </div>
-              <p className="font-serif text-base font-bold text-[#09090B]">
+              <a
+                href={academyInfo.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
+              >
                 {lang === "ar" ? academyInfo.locationAr : academyInfo.location}
-              </p>
+              </a>
             </div>
 
             <div className="p-6 border border-black/15 bg-white space-y-2.5">

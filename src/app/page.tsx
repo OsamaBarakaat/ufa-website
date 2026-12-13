@@ -29,29 +29,13 @@ export default function HomePage() {
         <HeroVideo />
 
         {/* 2. Kinetic Orange Marquee Strip */}
-        <MarqueeStrip variant="orange" />
+        <MarqueeStrip slot="top" variant="orange" />
 
         {/* 3. Train With Purpose — 7 Disciplines */}
         <ProgramsSection />
 
         {/* 4. Dark Marquee Divider */}
-        <MarqueeStrip
-          variant="dark"
-          items={[
-            "UNLEASH YOUR WARRIOR",
-            "PRO & AMATEUR FIGHTERS",
-            "REAL MARTIAL ARTS",
-            "6 OF OCTOBER CITY CLUB - GATE 7",
-            "1-ON-1 PRIVATE COACHING",
-          ]}
-          itemsAr={[
-            "أطلق العنان للمقاتل بداخلك",
-            "مقاتلون محترفون وهواة",
-            "فنون قتالية حقيقية",
-            "نادي مدينة 6 أكتوبر - بوابة 7",
-            "تدريب خاص فردي 1-ON-1",
-          ]}
-        />
+        <MarqueeStrip slot="bottom" variant="dark" />
 
         {/* 5. Academy Facilities Carousel (Cage, Boxing Ring, Sandbags, Mat Floor) */}
         <FacilitiesSection />
