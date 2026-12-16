@@ -39,14 +39,19 @@ export function Footer() {
               <InstagramIcon className="h-4 w-4" />
               {academyInfo.instagramHandle}
             </a>
-            <a
-              href={`tel:${academyInfo.mobile}`}
-              dir="ltr"
-              className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs uppercase tracking-[0.14em] text-white hover:border-[#F97316] hover:text-[#F97316] transition-colors"
-            >
-              <Phone className="h-3.5 w-3.5" />
-              {academyInfo.mobile}
-            </a>
+            {(academyInfo.mobiles?.length ? academyInfo.mobiles : [academyInfo.mobile]).map(
+              (phoneNum) => (
+                <a
+                  key={phoneNum}
+                  href={`tel:${phoneNum}`}
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 border border-white/25 text-xs uppercase tracking-[0.14em] text-white hover:border-[#F97316] hover:text-[#F97316] transition-colors"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  {phoneNum}
+                </a>
+              ),
+            )}
           </div>
         </div>
 

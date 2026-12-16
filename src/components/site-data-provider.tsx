@@ -60,6 +60,7 @@ export interface LegalPagesConfig {
 }
 
 export type AcademyInfoType = typeof ACADEMY_INFO & {
+  mobiles: string[];
   email?: string;
   googleMapsUrl: string;
   holidaysEn?: string;
@@ -148,7 +149,11 @@ const DEFAULT_LEGAL_PAGES: LegalPagesConfig = {
 };
 
 const DEFAULT_SITE_DATA: SiteDataContextValue = {
-  academyInfo: { ...ACADEMY_INFO, googleMapsUrl: DEFAULT_GOOGLE_MAPS_URL },
+  academyInfo: {
+    ...ACADEMY_INFO,
+    mobiles: [ACADEMY_INFO.mobile],
+    googleMapsUrl: DEFAULT_GOOGLE_MAPS_URL,
+  },
   programs: PROGRAMS,
   facilities: ACADEMY_FACILITIES,
   coaches: TEAM_SLIDES,
@@ -208,9 +213,15 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
 
         // 1. Academy Info
         const rawInfo = settingsMap.get("academy_info") || {};
+        const parsedMobiles = asStringArray(rawInfo.mobiles).slice(0, 5);
+        const primaryMobile =
+          parsedMobiles[0] || (rawInfo.mobile as string) || ACADEMY_INFO.mobile;
+        const nextMobiles =
+          parsedMobiles.length > 0 ? parsedMobiles : [primaryMobile];
         const nextInfo: AcademyInfoType = {
           ...ACADEMY_INFO,
-          mobile: (rawInfo.mobile as string) || ACADEMY_INFO.mobile,
+          mobile: primaryMobile,
+          mobiles: nextMobiles,
           email: (rawInfo.email as string) || undefined,
           location: (rawInfo.location as string) || ACADEMY_INFO.location,
           locationAr: (rawInfo.locationAr as string) || ACADEMY_INFO.locationAr,

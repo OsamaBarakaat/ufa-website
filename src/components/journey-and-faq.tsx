@@ -111,13 +111,20 @@ export function JourneyAndFaq() {
                   {lang === "ar" ? "رقم الهاتف / واتساب" : "MOBILE"}
                 </p>
               </div>
-              <a
-                href={`tel:${academyInfo.mobile}`}
-                dir="ltr"
-                className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
-              >
-                {academyInfo.mobile}
-              </a>
+              <div className="space-y-1.5">
+                {(academyInfo.mobiles?.length ? academyInfo.mobiles : [academyInfo.mobile]).map(
+                  (phoneNum) => (
+                    <a
+                      key={phoneNum}
+                      href={`tel:${phoneNum}`}
+                      dir="ltr"
+                      className="font-serif text-base font-bold text-[#09090B] hover:text-[#EA580C] underline underline-offset-4 block w-fit"
+                    >
+                      {phoneNum}
+                    </a>
+                  ),
+                )}
+              </div>
             </div>
 
             <div className="p-6 border border-black/15 bg-white space-y-2.5">
