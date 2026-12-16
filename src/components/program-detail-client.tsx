@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { Program } from "@/data/academy";
 import { Navbar } from "@/components/navbar";
@@ -40,20 +41,16 @@ export function ProgramDetailClient({
       <Navbar />
 
       <main className="flex-1 pt-20 md:pt-24">
-        {/* Full-Width Auto-Playing Program Video Banner */}
+        {/* Full-Width Program Hero Image Banner */}
         <section className="relative w-full h-[46vh] min-h-[320px] md:h-[75vh] md:min-h-[520px] overflow-hidden bg-black border-b border-white/15">
-          <video
-            key={program.videoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            poster={program.image}
-            className="h-full w-full object-cover object-center"
-          >
-            <source src={program.videoUrl} type="video/mp4" />
-          </video>
+          <Image
+            src={program.image}
+            alt={name}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center ufa-photo-grade"
+          />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-black/30 to-black/55" />
 
           <div className="pointer-events-none absolute bottom-6 inset-x-0">
