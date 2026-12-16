@@ -79,20 +79,16 @@ export function CoachDetailClient({
       <Navbar />
 
       <main className="flex-1 pt-20 md:pt-24">
-        {/* Full-Width Auto-Playing Coach Intro Video */}
+        {/* Full-Width Coach Hero Image Banner */}
         <section className="relative w-full h-[46vh] min-h-[320px] md:h-[72vh] md:min-h-[500px] overflow-hidden bg-black border-b border-white/15">
-          <video
-            key={coach.videoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            controls
-            poster={coach.image}
-            className="h-full w-full object-cover object-center"
-          >
-            <source src={coach.videoUrl} type="video/mp4" />
-          </video>
+          <Image
+            src={coach.image}
+            alt={name}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-top ufa-photo-grade"
+          />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-black/25 to-black/50" />
 
           <div className="pointer-events-none absolute bottom-6 inset-x-0">
