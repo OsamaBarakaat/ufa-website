@@ -25,8 +25,12 @@ export function MediaGallery({ photos, title, titleAr }: MediaGalleryProps) {
   const [paused, setPaused] = useState(false);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
-  const { scrollManual } = useAutoScroll(containerRef, paused || lightboxIdx !== null, 44);
-  const loopedPhotos = [...photos, ...photos];
+  const { scrollManual } = useAutoScroll(
+    containerRef,
+    paused || lightboxIdx !== null || photos.length <= 3,
+    44,
+  );
+  const loopedPhotos = photos.length > 3 ? [...photos, ...photos] : photos;
 
   const activePhoto = lightboxIdx !== null ? photos[lightboxIdx] : null;
 

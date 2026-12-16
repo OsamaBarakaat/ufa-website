@@ -22,7 +22,39 @@ export function CoachDetailClient({
   otherCoaches: initialOtherCoaches,
 }: CoachDetailClientProps) {
   const { lang } = useLanguage();
-  const { coaches } = useSiteData();
+  const { coaches, loaded } = useSiteData();
+
+  if (!loaded) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#09090B] text-white overflow-x-clip">
+        <Navbar />
+        <main className="flex-1 pt-20 md:pt-24 animate-pulse">
+          <div className="w-full h-[46vh] min-h-[320px] md:h-[72vh] md:min-h-[500px] bg-zinc-900 border-b border-white/15" />
+          <div className="py-14 md:py-20 bg-[#121215] border-b border-white/15">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-4 aspect-[3/4] w-full bg-zinc-800/80 border border-white/10" />
+              <div className="lg:col-span-8 space-y-5">
+                <div className="h-5 w-3/4 bg-zinc-800 rounded" />
+                <div className="h-5 w-2/3 bg-zinc-800/70 rounded" />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                  <div className="h-14 bg-zinc-900 border border-white/10" />
+                  <div className="h-14 bg-zinc-900 border border-white/10" />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="py-14 md:py-20 bg-[#09090B]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10" />
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10" />
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10 hidden sm:block" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   const coach =
     coaches.find((c) => c.id === initialCoach.id) ?? initialCoach;

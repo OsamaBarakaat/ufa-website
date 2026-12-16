@@ -22,7 +22,32 @@ export function ProgramDetailClient({
   otherPrograms: initialOtherPrograms,
 }: ProgramDetailClientProps) {
   const { lang } = useLanguage();
-  const { programs } = useSiteData();
+  const { programs, loaded } = useSiteData();
+
+  if (!loaded) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#09090B] text-white overflow-x-clip">
+        <Navbar />
+        <main className="flex-1 pt-20 md:pt-24 animate-pulse">
+          <div className="w-full h-[46vh] min-h-[320px] md:h-[75vh] md:min-h-[520px] bg-zinc-900 border-b border-white/15" />
+          <div className="py-10 md:py-14 bg-[#121215] border-b border-white/15">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+              <div className="h-5 w-1/3 bg-zinc-800 rounded" />
+              <div className="h-4 w-2/3 bg-zinc-800/70 rounded" />
+            </div>
+          </div>
+          <div className="py-14 md:py-18 bg-[#09090B]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10" />
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10" />
+              <div className="aspect-[4/3] bg-zinc-900 border border-white/10 hidden sm:block" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   const program =
     programs.find((p) => p.slug === initialProgram.slug) ?? initialProgram;
